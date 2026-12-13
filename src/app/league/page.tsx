@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Plus, Star, Trash2, UserMinus } from "lucide-react";
 import { PlayerLink } from "@/components/player/PlayerLink";
 import { Badge, Button, Card, EmptyState, Input, Notice, PageHeader, Select, cn } from "@/components/ui";
@@ -12,7 +12,7 @@ import type { StandingRow } from "@/lib/domain/types";
 function CategoryRankTable() {
   const model = useModel();
   const teams = model.data.teams.filter((t) => t.playerIds.length > 0);
-  const ranks = useMemo(() => model.categoryRanks(), [model]);
+  const ranks = model.categoryRanks(); // cached on the model
   if (teams.length < 2) return null;
   const n = teams.length;
   return (

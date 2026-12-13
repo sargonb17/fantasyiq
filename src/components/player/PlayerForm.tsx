@@ -107,6 +107,7 @@ export function PlayerForm({
             {POSITIONS.map((p) => (
               <button
                 type="button"
+                aria-pressed={positions.includes(p)}
                 key={p}
                 onClick={() => setPositions((cur) => (cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]))}
                 className={`h-8 flex-1 rounded-md border text-xs font-medium ${positions.includes(p) ? "border-accent bg-accent-soft text-ink" : "border-line-strong bg-surface-2 text-ink-3"}`}

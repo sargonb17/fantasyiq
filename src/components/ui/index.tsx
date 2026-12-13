@@ -27,7 +27,7 @@ export function Card({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("rounded-xl border border-line bg-surface", className)}>
+    <section className={cn("min-w-0 rounded-xl border border-line bg-surface", className)}>
       {(title || action) && (
         <header className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
           <div className="min-w-0">

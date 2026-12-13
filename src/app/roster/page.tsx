@@ -14,13 +14,6 @@ import { useModel } from "@/lib/store/hooks";
 import { useApp } from "@/lib/store/store";
 import { WINDOW_OPTIONS } from "@/components/layout/AppShell";
 
-const TAG_STYLE = {
-  protect: { tone: "accent" as const, label: "Protect" },
-  core: { tone: "neutral" as const, label: "Core" },
-  expendable: { tone: "warn" as const, label: "Expendable" },
-  neutral: { tone: "neutral" as const, label: "—" },
-};
-
 export default function RosterPage() {
   const globalWindow = useApp((s) => s.window);
   const [win, setWin] = useState<ModelWindow>(globalWindow);

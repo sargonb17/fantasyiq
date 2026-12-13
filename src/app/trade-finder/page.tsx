@@ -110,19 +110,20 @@ export default function TradeFinderPage() {
   const toggleUntouchable = useApp((s) => s.toggleUntouchable);
   const [maxPer, setMaxPer] = useState<"1" | "2" | "3">("2");
   const [partner, setPartner] = useState("all");
-  const [ideas, setIdeas] = useState<TradeIdea[] | undefined>();
+  const [result, setResult] = useState<{ key: unknown[]; ideas: TradeIdea[] }>();
 
   const fits = useMemo(() => teamFits(model), [model]);
   const myIds = model.myTeam?.playerIds ?? [];
 
   useEffect(() => {
-    setIdeas(undefined);
-    // Defer so the page paints before the (synchronous) search runs.
+    // Defer so the page paints (with a loading state) before the synchronous search runs.
     const t = setTimeout(() => {
-      setIdeas(findTrades(model, { maxPerSide: Number(maxPer) as 1 | 2 | 3, untouchable, limit: 18 }));
+      setResult({ key: [model, maxPer, untouchable], ideas: findTrades(model, { maxPerSide: Number(maxPer) as 1 | 2 | 3, untouchable, limit: 18 }) });
     }, 30);
     return () => clearTimeout(t);
   }, [model, maxPer, untouchable]);
+  const fresh = result && result.key[0] === model && result.key[1] === maxPer && result.key[2] === untouchable;
+  const ideas = fresh ? result.ideas : undefined;
 
   if (!model.myTeam || !myIds.length) {
     return (

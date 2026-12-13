@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ArrowLeftRight, Bot, RotateCcw } from "lucide-react";
 import { WINDOW_OPTIONS } from "@/components/layout/AppShell";
 import { CategoryBars } from "@/components/charts/CategoryBars";
@@ -105,11 +105,10 @@ export function TradeSimulator() {
   const validGive = give.filter((id) => my?.playerIds.includes(id));
   const validGet = get.filter((id) => partner?.playerIds.includes(id));
 
-  const ev = useMemo(() => {
-    if (!my || !partner || (!validGive.length && !validGet.length)) return undefined;
-    return evaluateTrade(model, { myTeamId: my.id, partnerTeamId: partner.id, give: validGive, get: validGet });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model, my, partner, validGive.join(), validGet.join()]);
+  const ev =
+    my && partner && (validGive.length || validGet.length)
+      ? evaluateTrade(model, { myTeamId: my.id, partnerTeamId: partner.id, give: validGive, get: validGet })
+      : undefined;
 
   const toggle = (list: string[], set: (v: string[]) => void) => (id: string) => set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 

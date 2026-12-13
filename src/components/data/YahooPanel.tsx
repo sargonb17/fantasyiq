@@ -91,14 +91,16 @@ export function YahooPanel() {
   const [leagues, setLeagues] = useState<LeagueSummary[]>();
   const [league, setLeague] = useState("");
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState<{ tone: "good" | "bad" | "warn"; text: string; extra?: string[] }>();
+  const [msg, setMsg] = useState<{ tone: "good" | "bad" | "warn"; text: string; extra?: string[] } | undefined>(() => {
+    if (typeof window === "undefined") return undefined;
+    const r = new URLSearchParams(window.location.search).get("yahoo");
+    return r ? RESULT_MESSAGES[r] : undefined;
+  });
   const leagueKey = useApp((s) => s.settings.yahooLeagueKey);
   const setSettings = useApp((s) => s.setSettings);
   const lastSync = useApp((s) => s.lastYahooSync);
 
   useEffect(() => {
-    const r = new URLSearchParams(window.location.search).get("yahoo");
-    if (r && RESULT_MESSAGES[r]) setMsg(RESULT_MESSAGES[r]);
     fetch("/api/yahoo/status")
       .then((x) => x.json())
       .then(setStatus)
@@ -170,9 +172,13 @@ SESSION_SECRET=<random string, 32+ characters>`}
         </div>
       ) : !status.connected ? (
         <div className="flex flex-wrap items-center gap-3">
-          <Button variant="primary" onClick={() => (window.location.href = "/api/yahoo/login")}>
+          {/* Full-page navigation to the OAuth route handler (not a client-side page). */}
+          <a
+            href="/api/yahoo/login"
+            className="inline-flex h-8 items-center justify-center gap-1.5 rounded-md bg-accent px-3 text-[13px] font-medium text-white transition-colors hover:bg-[#4a9af0]"
+          >
             <Link2 size={14} /> Connect Yahoo account
-          </Button>
+          </a>
           <span className="text-xs text-ink-3">You&apos;ll sign in on Yahoo and be sent back here. FantasyIQ only requests read access.</span>
         </div>
       ) : (
