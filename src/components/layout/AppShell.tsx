@@ -50,7 +50,7 @@ export const WINDOW_OPTIONS: { value: ModelWindow; label: string }[] = [
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   const item = (n: (typeof NAV)[number]) => {
-    const active = n.href === "/" ? pathname === "/" : pathname.startsWith(n.href);
+    const active = n.href === "/" ? pathname === "/" : pathname === n.href || pathname.startsWith(n.href + "/");
     const Icon = n.icon;
     return (
       <Link

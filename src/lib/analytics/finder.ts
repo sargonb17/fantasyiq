@@ -138,14 +138,18 @@ export function findTrades(model: LeagueModel, opts: FinderOptions = {}): TradeI
   // Diversify: at most 3 ideas per partner and avoid repeating the same target too often.
   const perPartner = new Map<string, number>();
   const perTarget = new Map<string, number>();
+  const perGiven = new Map<string, number>();
   const out: TradeIdea[] = [];
   for (const idea of ideas) {
     const pc = perPartner.get(idea.partner.id) ?? 0;
     const tk = idea.get.join(",");
     const tc = perTarget.get(tk) ?? 0;
     if (pc >= 3 || tc >= 2) continue;
+    // Don't let one of my players dominate the list.
+    if (idea.give.some((id) => (perGiven.get(id) ?? 0) >= 4)) continue;
     perPartner.set(idea.partner.id, pc + 1);
     perTarget.set(tk, tc + 1);
+    for (const id of idea.give) perGiven.set(id, (perGiven.get(id) ?? 0) + 1);
     out.push(idea);
     if (out.length >= (opts.limit ?? 12)) break;
   }
