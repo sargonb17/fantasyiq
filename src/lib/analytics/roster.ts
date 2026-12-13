@@ -115,7 +115,7 @@ export function analyzeRoster(model: LeagueModel, teamId?: string): RosterAnalys
       pv.tag = "protect";
       pv.reasons.push(`Among your most impactful players (${pv.marginalWins.toFixed(2)} expected category wins/week over a replacement).`);
       if (pv.needContribution > 1) pv.reasons.push("Drives categories you prioritize or are thin in.");
-    } else if (i >= n - Math.max(2, Math.ceil(n * 0.25))) {
+    } else if (i >= n - Math.max(2, Math.ceil(n * 0.25)) || pv.marginalWins < 0) {
       pv.tag = "expendable";
       pv.reasons.push(
         pv.marginalWins <= 0.05
