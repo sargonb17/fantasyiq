@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import {
   ArrowLeftRight,
   Bot,
@@ -97,7 +97,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-line bg-[#0c0c0e] px-3 py-4 lg:flex">
         <Brand />
         <div className="mt-6 flex-1">
-          <NavLinks />
+          <Suspense fallback={null}>
+            <NavLinks />
+          </Suspense>
         </div>
       </aside>
 
@@ -114,7 +116,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </button>
             </div>
             <div className="mt-6 h-[calc(100%-3rem)]">
-              <NavLinks onNavigate={() => setOpen(false)} />
+              <Suspense fallback={null}>
+                <NavLinks onNavigate={() => setOpen(false)} />
+              </Suspense>
             </div>
           </aside>
         </div>
