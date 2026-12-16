@@ -18,6 +18,23 @@ export function yahooConfigured() {
   return Boolean(process.env.YAHOO_CLIENT_ID && process.env.YAHOO_CLIENT_SECRET && sessionConfigured());
 }
 
+/**
+ * The origin the browser actually used. Behind a tunnel or proxy (ngrok, Vercel)
+ * `req.url` can report the internal host (e.g. localhost:3000), so prefer the
+ * forwarded headers.
+ */
+export function publicOrigin(req: Request): string {
+  const url = new URL(req.url);
+  const host = req.headers.get("x-forwarded-host")?.split(",")[0].trim() || req.headers.get("host") || url.host;
+  const proto = req.headers.get("x-forwarded-proto")?.split(",")[0].trim() || url.protocol.replace(":", "");
+  return `${proto}://${host}`;
+}
+
+/** Same-origin redirect with a relative Location, so the browser stays on the host it used. */
+export function redirectBack(path: string) {
+  return new Response(null, { status: 302, headers: { Location: path } });
+}
+
 export function redirectUri(origin: string) {
   return process.env.YAHOO_REDIRECT_URI || `${origin}/api/yahoo/callback`;
 }
